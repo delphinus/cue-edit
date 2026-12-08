@@ -1345,8 +1345,21 @@ function openHelp() {
   const form = $("settings");
   for (const k of Object.keys(DEFAULT_SETTINGS)) if (form.elements[k]) form.elements[k].value = settings[k];
   $("help").showModal();
+  // showModal focuses the first settings field, which would then take the
+  // next ? as typing; keep the focus on the dialog itself instead.
+  $("help").focus();
 }
 $("help-button").addEventListener("click", openHelp);
+// ? closes the help as it opened it, even from a settings field (they only
+// take numbers, so a ? there is never meant as input).
+$("help").addEventListener("keydown", (e) => {
+  const key = e.key === "Process" || e.isComposing ? CODE_KEYS[e.code] : e.key;
+  if (key !== "?" || e.metaKey || e.ctrlKey || e.altKey) return;
+  // Stop it here, or the window handler would see a closed help and reopen it.
+  e.preventDefault();
+  e.stopPropagation();
+  $("help").close();
+});
 $("settings").addEventListener("input", (e) => {
   const v = Number(e.target.value);
   if (v > 0) {

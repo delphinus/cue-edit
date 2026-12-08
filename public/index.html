@@ -41,38 +41,27 @@
         <tbody id="track-rows"></tbody>
       </table>
     </div>
-    <dialog id="help">
-      <h2>Keys</h2>
+    <dialog id="help" tabindex="-1">
+      <h2>Keys <span class="dim">(left-hand stand-ins in grey)</span></h2>
       <table class="keys">
-        <tr><th>Space</th><td>Play / stop from the cursor</td></tr>
-        <tr><th>1 2 <span class="dim">(F5 F6)</span></th><td>Play the preview length before / from the selection start</td></tr>
-        <tr><th>3 4 <span class="dim">(, .)</span></th><td>Move the selection by one cue frame (with ⇧: ten); held down, it speeds up</td></tr>
-        <tr><th>F7 F8</th><td>Play the preview length before / from the selection end</td></tr>
-        <tr><th>← → <span class="dim">(Q W)</span></th><td>Move the cursor by the small step</td></tr>
-        <tr><th>⌥← ⌥→ <span class="dim">(⌥Q ⌥W, PageUp/Down)</span></th><td>Move the cursor by the large step</td></tr>
-        <tr><th>⇧← ⇧→ <span class="dim">(⇧Q ⇧W)</span></th><td>Move the cursor by one cue frame (1/75 s)</td></tr>
-        <tr><th>↑ ↓ <span class="dim">(E R)</span></th><td>Cursor to selection start / end (file start / end with no selection)</td></tr>
-        <tr><th>[ ] <span class="dim">(A S)</span></th><td>Cursor to the start of the current track (the previous one when already on its split point) / to the next split point, and select it; clears the selection, so 1 and 2 preview around the split point</td></tr>
-        <tr><th>While playing</th><td>The cursor keys move from the playhead; [ goes to the previous track within the first 3 s of a track; with nothing selected, previews start from the playhead once the cursor is off screen, unless a click put it there</td></tr>
-        <tr><th>M <span class="dim">/ ⇧M (D / ⇧D)</span></th><td>Move the split point nearest to the selection start / end there</td></tr>
-        <tr><th>I O <span class="dim">(X Z, = −)</span></th><td>Zoom in / out (pinch also works)</td></tr>
-        <tr><th>0 <span class="dim">(C)</span></th><td>Show the whole file</td></tr>
-        <tr><th>L</th><td>Switch the waveform between the dB and linear scales</td></tr>
-        <tr><th>⌘Z ⇧⌘Z</th><td>Undo / redo split point edits</td></tr>
-        <tr><th>⌘O</th><td>Open another cue sheet (with a file dialog)</td></tr>
-        <tr><th>⌘S</th><td>Save (only INDEX 01 lines change; a .bak is kept)</td></tr>
-        <tr><th>Esc</th><td>Cancel a drag, clear the selection</td></tr>
-        <tr><th>One hand</th><td>The letters in brackets are left-hand stand-ins, so the other hand can stay on the trackpad: A S D to pick and move split points, Q W E R for the cursor, Z X C for the view</td></tr>
+        <tr><th>Space</th><td>Play / stop</td></tr>
+        <tr><th>1 2</th><td>Preview before / from the selection start <span class="dim">(F7 F8: the end)</span></td></tr>
+        <tr><th>3 4</th><td>Move the selection one frame <span class="dim">(⇧: ten)</span></td></tr>
+        <tr><th>[ ] <span class="dim">A S</span></th><td>Previous / next split point</td></tr>
+        <tr><th>M <span class="dim">D</span></th><td>Move the nearest split point here <span class="dim">(⇧: to the selection end)</span></td></tr>
+        <tr><th>← → <span class="dim">Q W</span></th><td>Cursor by the small step <span class="dim">(⌥: large, ⇧: one frame)</span></td></tr>
+        <tr><th>↑ ↓ <span class="dim">E R</span></th><td>Selection start / end</td></tr>
+        <tr><th>I O <span class="dim">X Z</span></th><td>Zoom in / out</td></tr>
+        <tr><th>0 <span class="dim">C</span></th><td>Whole file</td></tr>
+        <tr><th>L</th><td>dB / linear waveform</td></tr>
+        <tr><th>⌘S ⌘Z ⌘O</th><td>Save / undo (⇧⌘Z redo) / open</td></tr>
+        <tr><th>Esc</th><td>Clear the selection, cancel a drag</td></tr>
       </table>
-      <h2>Mouse / trackpad</h2>
+      <h2>Mouse</h2>
       <table class="keys">
-        <tr><th>Drag</th><td>Select a range (⇧-click extends it)</td></tr>
-        <tr><th>Click</th><td>Move the cursor; outside the selection it also clears it</td></tr>
-        <tr><th>Drag a handle</th><td>Move a split point (the marks above the waveform)</td></tr>
-        <tr><th>⌥-drag / right-drag</th><td>Move the split point nearest to where the drag starts</td></tr>
-        <tr><th>↑ ↓ <span class="dim">(E R)</span> while dragging</th><td>Drop the split point on the selection start / end</td></tr>
-        <tr><th>Two-finger scroll</th><td>Scroll; pinch to zoom</td></tr>
-        <tr><th>Click the overview</th><td>Move the cursor there (the selection is kept); playback continues from it</td></tr>
+        <tr><th>Drag</th><td>Select <span class="dim">(on a handle: move that split point)</span></td></tr>
+        <tr><th>⌥-drag</th><td>Move the nearest split point</td></tr>
+        <tr><th>E R while dragging</th><td>Drop it on the selection start / end</td></tr>
       </table>
       <h2>Settings</h2>
       <form id="settings" class="settings">

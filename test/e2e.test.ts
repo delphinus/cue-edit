@@ -78,6 +78,13 @@ describe("page", () => {
     await press("Escape");
     expect(await page.$eval("#help", (d: HTMLDialogElement) => d.open)).toBe(false);
   });
+
+  test("closes the help with ? as well", async () => {
+    await press("?");
+    expect(await page.evaluate(() => document.activeElement?.id)).toBe("help");
+    await press("?");
+    expect(await page.$eval("#help", (d: HTMLDialogElement) => d.open)).toBe(false);
+  });
 });
 
 describe("editing", () => {

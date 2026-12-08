@@ -276,6 +276,10 @@ dialog {
   max-width: 640px;
 }
 
+dialog:focus {
+  outline: none;
+}
+
 dialog h2 {
   font-size: 14px;
   margin: 12px 0 4px;
