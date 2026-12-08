@@ -60,14 +60,14 @@ removed; the editor moves existing split points only.
 | 1 2 (F5 F6) | Play the preview length before / from the selection start; 1 and 2 first bring it to the centre of the view |
 | 3 4 (, .) | Move the selection by one cue frame; with ⇧, ten. Held down, it speeds up |
 | F7 F8 | Play the preview length before / from the selection end |
-| ← → | Move the cursor by the small step (1 s) |
-| ⌥← ⌥→, PageUp PageDown | Move the cursor by the large step (15 s) |
-| ⇧← ⇧→ | Move the cursor by one cue frame (1/75 s) |
-| ↑ ↓ | Cursor to the selection start / end; to the start / end of the file when nothing is selected |
-| [ ] | Cursor to the start of the current track (the previous one when already on its split point) / to the next split point, and select it; clears the selection, so 1 and 2 preview around the split point |
-| M / ⇧M | Move the split point nearest to the selection start / end there |
-| I O (= −) | Zoom in / out |
-| 0 | Show the whole file |
+| ← → (Q W) | Move the cursor by the small step (1 s) |
+| ⌥← ⌥→ (⌥Q ⌥W), PageUp PageDown | Move the cursor by the large step (15 s) |
+| ⇧← ⇧→ (⇧Q ⇧W) | Move the cursor by one cue frame (1/75 s) |
+| ↑ ↓ (E R) | Cursor to the selection start / end; to the start / end of the file when nothing is selected |
+| [ ] (A S) | Cursor to the start of the current track (the previous one when already on its split point) / to the next split point, and select it; clears the selection, so 1 and 2 preview around the split point |
+| M / ⇧M (D / ⇧D) | Move the split point nearest to the selection start / end there |
+| I O (X Z, = −) | Zoom in / out |
+| 0 (C) | Show the whole file |
 | L | Switch the waveform between the dB and linear scales |
 | ⌘Z ⇧⌘Z | Undo / redo |
 | ⌘O | Open another cue sheet |
@@ -80,6 +80,12 @@ While playing, the cursor keys move from the playhead, as on a music player:
 instead within the first 3 s of a track. With nothing selected, the previews
 (1 2 F5–F8) also start from the playhead once the cursor is off screen, unless
 the cursor was put there by a click: that place is kept to come back to.
+
+The letters in brackets are left-hand stand-ins, so that the other hand can
+stay on the trackpad: with Space and 1–4, A S D pick and move split points,
+Q W E R move the cursor and Z X C change the view. Modifiers work on them as
+on the keys they stand for (⇧Q is ⇧←), and E R also drop a dragged split point
+on the selection edges. With ⌘ they keep their usual meaning (⌘Q, ⌘W, ⌘Z).
 
 ⌃← ⌃→ also jump between split points, but macOS uses them to switch Spaces
 unless that shortcut is turned off in System Settings.

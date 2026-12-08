@@ -160,6 +160,28 @@ describe("editing", () => {
     expect((await rows()).map((r) => r.selected)).toEqual([false, false, true]);
   });
 
+  test("the left-hand keys stand in for [ ] M and the cursor keys", async () => {
+    const selected = async () => (await rows()).findIndex((r) => r.selected);
+    await press("s"); // ]
+    expect(await pos()).toBe("0:20.000 (00:20:00)");
+    expect(await selected()).toBe(1);
+    for (let i = 0; i < 5; i++) await press("Shift+w"); // ⇧→
+    expect(await pos()).toBe("0:20.067 (00:20:05)");
+    await press("Shift+q"); // ⇧←
+    expect(await pos()).toBe("0:20.053 (00:20:04)");
+    await press("d"); // M
+    expect(await column(1)).toEqual(["00:00:00", "00:20:04", "00:40:00"]);
+    await press("Alt+w"); // ⌥→
+    expect(await pos()).toBe("0:35.053 (00:35:04)");
+    await press("a"); // [
+    expect(await pos()).toBe("0:20.053 (00:20:04)");
+    expect(await selected()).toBe(1);
+    await press("e"); // ↑ with no selection: start of the file
+    expect(await pos()).toBe("0:00.000 (00:00:00)");
+    await press("r"); // ↓
+    expect(await pos()).toMatch(/^1:00\./); // the end of the file
+  });
+
   test("[ goes to the start of the current track unless on a split point", async () => {
     const selected = async () => (await rows()).findIndex((r) => r.selected);
     await press("]");

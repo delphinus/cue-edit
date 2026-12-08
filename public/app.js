@@ -1164,6 +1164,21 @@ function codeOf(e) {
   return e.code;
 }
 
+// Left-hand aliases, so that one hand can stay on the trackpad: with Space
+// and 1–4, everything needed to refine split points sits under the left hand.
+// A S select the previous / next split point, D moves one there (as M), and
+// Q W E R, Z X C stand for ← → ↑ ↓, O I, 0. Modifiers carry over (⇧Q is ⇧←).
+const LEFT_HAND = {
+  KeyQ: "ArrowLeft",
+  KeyW: "ArrowRight",
+  KeyE: "ArrowUp",
+  KeyR: "ArrowDown",
+  KeyD: "KeyM",
+  KeyZ: "KeyO",
+  KeyX: "KeyI",
+  KeyC: "Digit0",
+};
+
 window.addEventListener("keydown", (e) => {
   if (e.target instanceof HTMLInputElement || $("help").open) return;
   // The recent menu takes the keys while it is open: ↑ ↓ pick, Esc closes.
@@ -1186,7 +1201,8 @@ window.addEventListener("keydown", (e) => {
   }
   if (!S.ready) return;
   const key = e.key === "Process" || e.isComposing ? CODE_KEYS[e.code] ?? e.code : e.key;
-  const code = codeOf(e);
+  const raw = codeOf(e);
+  const code = e.metaKey ? raw : (LEFT_HAND[raw] ?? raw);
   const step = (s) => secs(s);
   let handled = true;
 
@@ -1281,6 +1297,11 @@ window.addEventListener("keydown", (e) => {
     case "Escape":
       S.sel = { a: S.pos, b: S.pos };
       draw();
+      break;
+    // The left-hand [ ].
+    case "KeyA":
+    case "KeyS":
+      selectCue(neighbourCue(code === "KeyA" ? -1 : 1));
       break;
     default:
       handled = false;
