@@ -73,7 +73,7 @@ removed; the editor moves existing split points only.
 | ⌘O | Open another cue sheet |
 | ⌘S | Save (a notification confirms it) |
 | Esc | Cancel a drag, clear the selection |
-| ? | Help and settings |
+| ? (G) | Help and settings; the same key closes it |
 
 While playing, the cursor keys move from the playhead, as on a music player:
 ← → seek from where the sound is, and [ goes back to the previous track
@@ -83,9 +83,9 @@ the cursor was put there by a click: that place is kept to come back to.
 
 The letters in brackets are left-hand stand-ins, so that the other hand can
 stay on the trackpad: with Space and 1–4, A S D pick and move split points,
-Q W E R move the cursor and Z X C change the view. Modifiers work on them as
-on the keys they stand for (⇧Q is ⇧←), and E R also drop a dragged split point
-on the selection edges. With ⌘ they keep their usual meaning (⌘Q, ⌘W, ⌘Z).
+Q W E R move the cursor, Z X C change the view and G opens the help.
+Modifiers work on them as on the keys they stand for (⇧Q is ⇧←), and E R also
+drop a dragged split point on the selection edges. With ⌘ they keep their usual meaning (⌘Q, ⌘W, ⌘Z).
 
 ⌃← ⌃→ also jump between split points, but macOS uses them to switch Spaces
 unless that shortcut is turned off in System Settings.

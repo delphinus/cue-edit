@@ -85,6 +85,13 @@ describe("page", () => {
     await press("?");
     expect(await page.$eval("#help", (d: HTMLDialogElement) => d.open)).toBe(false);
   });
+
+  test("G opens and closes the help too", async () => {
+    await press("g");
+    expect(await page.$eval("#help", (d: HTMLDialogElement) => d.open)).toBe(true);
+    await press("g");
+    expect(await page.$eval("#help", (d: HTMLDialogElement) => d.open)).toBe(false);
+  });
 });
 
 describe("editing", () => {

@@ -1167,7 +1167,8 @@ function codeOf(e) {
 // Left-hand aliases, so that one hand can stay on the trackpad: with Space
 // and 1–4, everything needed to refine split points sits under the left hand.
 // A S select the previous / next split point, D moves one there (as M), and
-// Q W E R, Z X C stand for ← → ↑ ↓, O I, 0. Modifiers carry over (⇧Q is ⇧←).
+// Q W E R, Z X C stand for ← → ↑ ↓, O I, 0, and G for ?. Modifiers carry
+// over (⇧Q is ⇧←).
 const LEFT_HAND = {
   KeyQ: "ArrowLeft",
   KeyW: "ArrowRight",
@@ -1303,6 +1304,10 @@ window.addEventListener("keydown", (e) => {
     case "KeyS":
       selectCue(neighbourCue(code === "KeyA" ? -1 : 1));
       break;
+    // The left-hand ?.
+    case "KeyG":
+      openHelp();
+      break;
     default:
       handled = false;
   }
@@ -1350,11 +1355,11 @@ function openHelp() {
   $("help").focus();
 }
 $("help-button").addEventListener("click", openHelp);
-// ? closes the help as it opened it, even from a settings field (they only
-// take numbers, so a ? there is never meant as input).
+// ? (or G) closes the help as it opened it, even from a settings field (they
+// only take numbers, so neither key there is ever meant as input).
 $("help").addEventListener("keydown", (e) => {
   const key = e.key === "Process" || e.isComposing ? CODE_KEYS[e.code] : e.key;
-  if (key !== "?" || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!(key === "?" || codeOf(e) === "KeyG") || e.metaKey || e.ctrlKey || e.altKey) return;
   // Stop it here, or the window handler would see a closed help and reopen it.
   e.preventDefault();
   e.stopPropagation();
