@@ -435,6 +435,7 @@ function resetSheet() {
   $("title").textContent = "";
   $("files").textContent = "";
   $("files").parentElement.title = "";
+  currentRow = -1;
   renderTracks();
   drawWave();
   draw();
@@ -908,11 +909,66 @@ function updateCurrentRow() {
   const here = frameToCue(head ?? S.pos);
   let cur = -1;
   for (let i = 0; i < S.cues.length && S.cues[i] <= here; i++) cur = i;
+  updateInfo(cur);
   if (cur === currentRow) return;
   const rows = $("track-rows").children;
   rows[currentRow]?.classList.remove("current");
   rows[cur]?.classList.add("current");
   currentRow = cur;
+  revealRows(cur);
+}
+
+// How many of the tracks after the current one stay in sight, so that what
+// comes next can be read before it starts.
+const LOOKAHEAD = 3;
+
+// Scrolls the track list so that row `i` and the LOOKAHEAD rows after it can
+// be seen, under the sticky heading. When they do not all fit, row `i` wins.
+function revealRows(i) {
+  const box = $("tracks");
+  const rows = $("track-rows").children;
+  const row = rows[i];
+  if (!row) return;
+  const last = rows[Math.min(i + LOOKAHEAD, rows.length - 1)];
+  const headH = box.querySelector("thead").offsetHeight;
+  let top = box.scrollTop;
+  const bottom = last.offsetTop + last.offsetHeight;
+  if (bottom > top + box.clientHeight) top = bottom - box.clientHeight;
+  if (row.offsetTop - headH < top) top = row.offsetTop - headH;
+  if (top !== box.scrollTop) box.scrollTop = top;
+}
+
+// The panel beside the track list: the track at the cursor (or the
+// playhead), how far into it, and the sheet as a whole. Written only when the
+// text changes, as this runs on every frame during playback.
+const infoText = {};
+function setInfo(id, text) {
+  if (infoText[id] === text) return;
+  infoText[id] = text;
+  $(id).textContent = text;
+}
+
+function updateInfo(cur) {
+  const n = S.tracks.length;
+  const t = S.tracks[cur];
+  if (!S.ready || !t) {
+    setInfo("now-track", n ? `${n} tracks` : "");
+    setInfo("now-name", "");
+    setInfo("now-time", "");
+  } else {
+    const at = head ?? S.pos;
+    const start = cueToFrame(S.cues[cur]);
+    const end = cur + 1 < n ? cueToFrame(S.cues[cur + 1]) : S.frames;
+    setInfo("now-track", `Track ${trackNumber(t)} / ${n}`);
+    setInfo("now-name", trackName(t));
+    setInfo("now-time", `${fmtTime(at - start)} / ${fmtTime(end - start)}`);
+  }
+  const moved = S.cues.filter((c, i) => c !== S.loaded[i]).length;
+  const parts = [];
+  if (n) parts.push(`${n} tracks`);
+  if (S.frames) parts.push(fmtTime(S.frames));
+  if (moved) parts.push(`${moved} split point${moved > 1 ? "s" : ""} moved`);
+  setInfo("summary", parts.join(" · "));
 }
 
 // Playhead for the frame being drawn. Read once per frame: the output clock
@@ -957,8 +1013,10 @@ function renderTracks() {
       return tr;
     }),
   );
-  currentRow = -1;
-  body.children[S.selectedCue]?.scrollIntoView({ block: "nearest" });
+  // The rows are new: mark the current one again without scrolling to it, so
+  // that an edit does not pull the list away from the split point at hand.
+  body.children[currentRow]?.classList.add("current");
+  revealRows(S.selectedCue);
 }
 
 // ---------------------------------------------------------------- mouse

@@ -39,21 +39,6 @@ header {
   background: var(--panel);
 }
 
-/* Long file names are cut short so that the readout and the buttons stay
-   visible; the readout wraps onto a second line in narrow windows. */
-.names {
-  flex: 1 1 200px;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-#title {
-  font-weight: 600;
-  margin-right: 8px;
-}
-
 .readout {
   flex: none;
   margin-left: auto;
@@ -217,10 +202,60 @@ canvas {
   padding: 4px 8px;
 }
 
-#tracks {
-  overflow: auto;
+/* The track list, with what is playing and the sheet beside it. */
+#bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 32%);
+  min-height: 0;
   background: var(--panel);
   border-top: 1px solid #000;
+}
+
+#tracks {
+  /* The offsets of the rows are measured from here (revealRows). */
+  position: relative;
+  overflow: auto;
+  min-height: 0;
+}
+
+#info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 12px;
+  border-left: 1px solid #000;
+  font-variant-numeric: tabular-nums;
+}
+
+#info > div {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+#title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+#now-track {
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 18px;
+}
+
+#now-name,
+#now-time {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* The file names go to the bottom of the panel. */
+#info .names {
+  margin-top: auto;
 }
 
 #tracks table {

@@ -8,10 +8,6 @@
   </head>
   <body>
     <header>
-      <div class="names">
-        <span id="title"></span>
-        <span id="files" class="dim"></span>
-      </div>
       <div class="readout">
         <span>Pos <b id="pos">-</b></span>
         <span>Sel <b id="sel">-</b></span>
@@ -33,13 +29,25 @@
       <canvas id="overlay"></canvas>
       <div id="loading">Loading…</div>
     </div>
-    <div id="tracks">
-      <table>
-        <thead>
-          <tr><th>#</th><th>INDEX</th><th id="delta-head">Δ</th><th>Title</th></tr>
-        </thead>
-        <tbody id="track-rows"></tbody>
-      </table>
+    <div id="bottom">
+      <div id="tracks">
+        <table>
+          <thead>
+            <tr><th>#</th><th>INDEX</th><th id="delta-head">Δ</th><th>Title</th></tr>
+          </thead>
+          <tbody id="track-rows"></tbody>
+        </table>
+      </div>
+      <aside id="info">
+        <div id="title"></div>
+        <div id="now">
+          <div id="now-track"></div>
+          <div id="now-name"></div>
+          <div id="now-time"></div>
+        </div>
+        <div id="summary" class="dim"></div>
+        <div class="names"><span id="files" class="dim"></span></div>
+      </aside>
     </div>
     <dialog id="help" tabindex="-1">
       <h2>Keys <span class="dim">(left-hand stand-ins in grey)</span></h2>
