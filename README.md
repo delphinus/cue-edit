@@ -124,6 +124,13 @@ they are kept in the browser's local storage.
   waveform shows the track at the cursor (or the playhead) with the time
   elapsed since its split point in large type, under the album and
   "Artist - Title". They sit at the bottom left, clear of the peaks.
+- The track list follows the cursor (or the playhead) and keeps the three
+  tracks after the current one in sight, so what comes next can be read
+  before it starts.
+- The panel beside the track list shows the album, the track at the cursor
+  (or the playhead) as "Track n / total" with its title, the time into it and
+  its length, the number of tracks and the length of the mix, how many split
+  points have been moved, and the names of the sheet and the audio file.
 - The waveform uses a dB scale by default (0 dB at the top, -48 dB at the
   bottom), as mp3DirectCut does, so fades and reverb tails stay visible.
 - The waveform is drawn at the same resolution: one bar per cue frame when
